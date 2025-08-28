@@ -1,0 +1,24 @@
+﻿@inherits LayoutComponentBase
+
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="https://learn.microsoft.com/aspnet/core/" Target="_blank">
+                About
+            </MudButton>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<MudSnackbar />

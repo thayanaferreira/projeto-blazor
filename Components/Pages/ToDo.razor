@@ -1,0 +1,35 @@
+@page "/todo"
+
+<h3>ToDo List</h3>
+
+<input @bind="newTask" placeholder="Nova tarefa" />
+<button @onclick="AddTask">Adicionar</button>
+
+<ul>
+    @foreach (var task in tasks)
+    {
+        <li>
+            @task
+            <button @onclick="() => RemoveTask(task)">Remover</button>
+        </li>
+    }
+</ul>
+
+@code {
+    private string newTask;
+    private List<string> tasks = new();
+
+    private void AddTask()
+    {
+        if (!string.IsNullOrWhiteSpace(newTask))
+        {
+            tasks.Add(newTask);
+            newTask = string.Empty;
+        }
+    }
+
+    private void RemoveTask(string task)
+    {
+        tasks.Remove(task);
+    }
+}
